@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:LearnCrossPlatfrom.ViewModels"
+             xmlns:services="using:LearnCrossPlatfrom.Services"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="LearnCrossPlatfrom.Views.MainView"
+             x:DataType="vm:MainViewModel">
+  <Design.DataContext>
+    <vm:MainViewModel>
+      <x:Arguments>
+        <services:DesignStorageService/>
+      </x:Arguments>
+    </vm:MainViewModel>
+  </Design.DataContext>
+
+  <Grid ColumnDefinitions="250,*">
+
+    <!-- Левая панель — список заметок -->
+    <Grid Grid.Column="0" RowDefinitions="Auto,*">
+      <Button Grid.Row="0"
+              Content="+ Новая заметка"
+              Command="{Binding AddNoteCommand}"
+              HorizontalAlignment="Stretch"
+              Margin="8"/>
+      <ListBox Grid.Row="1"
+               ItemsSource="{Binding Notes}"
+               SelectedItem="{Binding SelectedNote}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding Title}" Margin="4"/>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Grid>
+
+    <!-- Правая панель — редактор -->
+    <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto,Auto"
+          Margin="8"
+          IsVisible="{Binding SelectedNote, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TextBox Grid.Row="0"
+               Text="{Binding EditTitle}"
+               Watermark="Заголовок"
+               Margin="0,0,0,8"/>
+      <TextBox Grid.Row="1"
+               Text="{Binding EditText}"
+               Watermark="Текст заметки"
+               AcceptsReturn="True"
+               TextWrapping="Wrap"/>
+      <Button Grid.Row="2"
+              Content="Сохранить"
+              Command="{Binding SaveNoteCommand}"
+              Margin="0,8,0,0"/>
+      <Button Grid.Row="3"
+              Content="Удалить"
+              Command="{Binding DeleteNoteCommand}"
+              CommandParameter="{Binding SelectedNote}"
+              Margin="0,4,0,0"/>
+    </Grid>
+
+  </Grid>
+</UserControl>

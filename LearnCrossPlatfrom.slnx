@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="LearnCrossPlatfrom.Android/LearnCrossPlatfrom.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="LearnCrossPlatfrom.Browser/LearnCrossPlatfrom.Browser.csproj" />
+  <Project Path="LearnCrossPlatfrom.Desktop/LearnCrossPlatfrom.Desktop.csproj" />
+  <Project Path="LearnCrossPlatfrom.iOS/LearnCrossPlatfrom.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="LearnCrossPlatfrom/LearnCrossPlatfrom.csproj" />
+</Solution>
